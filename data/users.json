@@ -1,0 +1,55 @@
+{
+  "valid_user": {
+    "username": "standard_user",
+    "password": "secret_sauce"
+  },
+  "negative_cases": [
+    {
+      "id": "LOG-02-locked-out",
+      "tc_id": "LOG-02",
+      "username": "locked_out_user",
+      "password": "secret_sauce",
+      "expected_error": "Sorry, this user has been locked out."
+    },
+    {
+      "id": "LOG-03-wrong-password",
+      "tc_id": "LOG-03",
+      "username": "standard_user",
+      "password": "wrong_password",
+      "expected_error": "Username and password do not match any user in this service"
+    },
+    {
+      "id": "LOG-04-empty-username",
+      "tc_id": "LOG-04",
+      "username": "",
+      "password": "secret_sauce",
+      "expected_error": "Username is required"
+    },
+    {
+      "id": "LOG-05-empty-password",
+      "tc_id": "LOG-05",
+      "username": "standard_user",
+      "password": "",
+      "expected_error": "Password is required"
+    },
+    {
+      "id": "LOG-05b-empty-both",
+      "tc_id": "LOG-05",
+      "username": "",
+      "password": "",
+      "expected_error": "Username is required"
+    },
+    {
+      "id": "LOG-08-whitespace-username",
+      "tc_id": "LOG-08",
+      "username": "   ",
+      "password": "secret_sauce",
+      "expected_error": "Username and password do not match any user in this service"
+    }
+  ],
+  "protected_routes": [
+    "/inventory.html",
+    "/cart.html",
+    "/checkout-step-one.html"
+  ]
+}
