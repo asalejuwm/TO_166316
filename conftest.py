@@ -18,6 +18,14 @@ def driver() -> Generator[webdriver.Chrome, None, None]:
     # Odkomentuj poniższą linię, jeśli chcesz uruchamiać testy bez okna przeglądarki:
     # options.add_argument("--headless=new")
     options.add_argument("--window-size=1280,800")
+    options.add_argument("--disable-features=PasswordLeakDetection")
+    options.add_experimental_option(
+        "prefs",
+        {
+            "credentials_enable_service": False,
+            "profile.password_manager_enabled": False,
+        },
+    )
 
     browser = webdriver.Chrome(options=options)
     browser.implicitly_wait(0)

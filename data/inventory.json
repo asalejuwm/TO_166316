@@ -1,0 +1,37 @@
+{
+  "sort_options": [
+    {
+      "id": "INV-01-name-az",
+      "option": "az",
+      "field": "name",
+      "reverse": false
+    },
+    {
+      "id": "INV-02-name-za",
+      "option": "za",
+      "field": "name",
+      "reverse": true
+    },
+    {
+      "id": "INV-03-price-lohi",
+      "option": "lohi",
+      "field": "price",
+      "reverse": false
+    },
+    {
+      "id": "INV-04-price-hilo",
+      "option": "hilo",
+      "field": "price",
+      "reverse": true
+    }
+  ],
+  "sample_product": {
+    "name": "Sauce Labs Backpack",
+    "slug": "sauce-labs-backpack"
+  },
+  "alternative_accounts": {
+    "problem_user": "problem_user",
+    "performance_user": "performance_glitch_user",
+    "password": "secret_sauce"
+  }
+}

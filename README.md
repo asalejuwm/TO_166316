@@ -23,44 +23,43 @@ pytest -v --html=reports/raport.html --self-contained-html
 ### Logowanie i sesja (`LOG-01..LOG-08`)
 | ID | Typ / technika | Scenariusz / dane wejściowe | Status |
 |---|---|---|---|
-| LOG-01 | Pozytywny | Poprawne logowanie (`standard_user`) | Iteracja I |
-| LOG-02 | Negatywny | Zablokowane konto (`locked_out_user`) | Iteracja I |
-| LOG-03 | Negatywny (EP) | Błędne hasło | Iteracja I |
-| LOG-04 | Negatywny / brzegowy | Pusty login (`""`) | Iteracja I |
-| LOG-05 | Negatywny / brzegowy | Puste hasło (`""`) / oba pola puste | Iteracja I |
-| LOG-06 | Pozytywny | Wylogowanie z menu bocznego | Iteracja I |
-| LOG-07 | Negatywny / bezpieczeństwo | Blokada dostępu do chronionych URL bez sesji | Iteracja I |
-| LOG-08 | Negatywny (EP) | Białe znaki w polu login (`"   "`) | Iteracja I |
+| LOG-01 | Pozytywny | Poprawne logowanie (`standard_user`) | Zaimplementowany |
+| LOG-02 | Negatywny | Zablokowane konto (`locked_out_user`) | Zaimplementowany |
+| LOG-03 | Negatywny (EP) | Błędne hasło | Zaimplementowany |
+| LOG-04 | Negatywny / brzegowy | Pusty login (`""`) | Zaimplementowany |
+| LOG-05 | Negatywny / brzegowy | Puste hasło (`""`) / oba pola puste | Zaimplementowany |
+| LOG-06 | Pozytywny | Wylogowanie z menu bocznego | Zaimplementowany |
+| LOG-07 | Negatywny / bezpieczeństwo | Blokada dostępu do chronionych URL bez sesji | Zaimplementowany |
+| LOG-08 | Negatywny (EP) | Białe znaki w polu login (`"   "`) | Zaimplementowany |
 
 ### Katalog produktów, sortowanie i detale (`INV-01..INV-08`)
 | ID | Typ / technika | Scenariusz / dane wejściowe | Status |
 |---|---|---|---|
-| INV-01 | Pozytywny | Sortowanie A–Z (`az`) | Iteracja II |
-| INV-02 | Pozytywny | Sortowanie Z–A (`za`) | Iteracja II |
-| INV-03 | Pozytywny (EP) | Sortowanie po cenie rosnąco (`lohi`) | Iteracja II |
-| INV-04 | Pozytywny (EP) | Sortowanie po cenie malejąco (`hilo`) | Iteracja II |
-| INV-05 | Pozytywny | Spójność danych produktu (katalog vs detale) | Iteracja II |
-| INV-06 | Pozytywny | Powrót z detali (`Back to products`) z zachowaniem koszyka | Iteracja II |
-| INV-07 | Pozytywny / brzegowy | Dodanie/usunięcie z katalogu (`0 -> 1 -> 0`) + trwałość po `refresh` | Iteracja II |
-| INV-08 | Negatywny / `xfail` | Konto alternatywne (`problem_user` / `performance_glitch_user`) pod `WebDriverWait` | Iteracja II |
+| INV-01 | Pozytywny | Sortowanie A–Z (`az`) | Zaimplementowany |
+| INV-02 | Pozytywny | Sortowanie Z–A (`za`) | Zaimplementowany |
+| INV-03 | Pozytywny (EP) | Sortowanie po cenie rosnąco (`lohi`) | Zaimplementowany |
+| INV-04 | Pozytywny (EP) | Sortowanie po cenie malejąco (`hilo`) | Zaimplementowany |
+| INV-05 | Pozytywny | Spójność danych produktu (katalog vs detale) | Zaimplementowany |
+| INV-06 | Pozytywny | Powrót z detali (`Back to products`) z zachowaniem koszyka | Zaimplementowany |
+| INV-07 | Pozytywny / brzegowy | Dodanie/usunięcie z katalogu (`0 -> 1 -> 0`) + trwałość po `refresh` | Zaimplementowany |
+| INV-08 | Negatywny / `xfail` | Defekt sortowania na koncie `problem_user` | Zaimplementowany (`XFAIL`) |
 
 ### Koszyk i proces zamówienia (`CHK-01..CHK-11`)
 | ID | Typ / technika | Scenariusz / dane wejściowe | Status |
 |---|---|---|---|
-| CHK-01 | Pozytywny | Dodanie wielu pozycji i przejście do koszyka (badge + lista) | Iteracja II |
-| CHK-02 | Pozytywny | Usunięcie pozycji z koszyka i aktualizacja stanu | Iteracja II |
-| CHK-03 | Pozytywny | `Continue shopping` z zachowaniem koszyka | Iteracja II |
-| CHK-04 | Negatywny / brzegowy | Pusty koszyk -> próba przejścia do checkoutu | Iteracja II |
-| CHK-05 | Negatywny | Walidacja pustego `First Name` | Iteracja II |
-| CHK-06 | Negatywny | Walidacja pustego `Last Name` | Iteracja II |
-| CHK-07 | Negatywny | Walidacja pustego `Postal Code` | Iteracja II |
-| CHK-08 | EP / AWB | Graniczne długości danych nabywcy (1 znak, standard, długi ciąg, spacje) | Iteracja II |
-| CHK-09 | Pozytywny | Poprawność wyliczeń (`Item total` + `Tax` = `Total`) | Iteracja II |
-| CHK-10 | Pozytywny | Finalizacja zamówienia (`Finish`) i wyczyszczenie koszyka | Iteracja II |
-| CHK-11 | Ścieżka alternatywna | Anulowanie (`Cancel`) na kroku 1 / 2 i weryfikacja stanu koszyka | Iteracja II |
+| CHK-01 | Pozytywny | Dodanie wielu pozycji i przejście do koszyka (badge + lista) | Zaimplementowany |
+| CHK-02 | Pozytywny | Usunięcie pozycji z koszyka i aktualizacja stanu | Zaimplementowany |
+| CHK-03 | Pozytywny | `Continue shopping` z zachowaniem koszyka | Zaimplementowany |
+| CHK-04 | Negatywny / brzegowy | Pusty koszyk -> próba przejścia do checkoutu (defekt UX) | Zaimplementowany |
+| CHK-05 | Negatywny | Walidacja pustego `First Name` | Zaimplementowany |
+| CHK-06 | Negatywny | Walidacja pustego `Last Name` | Zaimplementowany |
+| CHK-07 | Negatywny | Walidacja pustego `Postal Code` | Zaimplementowany |
+| CHK-08 | EP / AWB | Graniczne długości danych nabywcy (1 znak, standard, długi ciąg, spacje) | Zaimplementowany |
+| CHK-09 | Pozytywny | Poprawność wyliczeń (`Item total` + `Tax` = `Total`) | Zaimplementowany |
+| CHK-10 | Pozytywny | Finalizacja zamówienia (`Finish`) i wyczyszczenie koszyka | Zaimplementowany |
+| CHK-11 | Ścieżka alternatywna | Anulowanie (`Cancel`) na kroku 1 / 2 i weryfikacja stanu koszyka | Zaimplementowany |
 
 ## Macierz pokrycia funkcjonalności
-- **Logowanie i sesja:** `LOG-01`..`LOG-08`
-- **Katalog i sortowanie:** `INV-01`..`INV-08`
-- **Koszyk i zamówienie:** `CHK-01`..`CHK-11`
-
+- **Logowanie i sesja (`tests/test_login.py`):** `LOG-01`..`LOG-08`
+- **Katalog i sortowanie (`tests/test_inventory.py`):** `INV-01`..`INV-08`
+- **Koszyk i zamówienie (`tests/test_checkout.py`):** `CHK-01`..`CHK-11`

@@ -1,0 +1,66 @@
+{
+  "products": [
+    {
+      "name": "Sauce Labs Backpack",
+      "slug": "sauce-labs-backpack"
+    },
+    {
+      "name": "Sauce Labs Bike Light",
+      "slug": "sauce-labs-bike-light"
+    }
+  ],
+  "valid_customer": {
+    "first_name": "Jan",
+    "last_name": "Kowalski",
+    "postal_code": "10-001"
+  },
+  "missing_fields_cases": [
+    {
+      "id": "CHK-05-empty-first-name",
+      "first_name": "",
+      "last_name": "Kowalski",
+      "postal_code": "10-001",
+      "expected_error": "Error: First Name is required"
+    },
+    {
+      "id": "CHK-06-empty-last-name",
+      "first_name": "Jan",
+      "last_name": "",
+      "postal_code": "10-001",
+      "expected_error": "Error: Last Name is required"
+    },
+    {
+      "id": "CHK-07-empty-postal-code",
+      "first_name": "Jan",
+      "last_name": "Kowalski",
+      "postal_code": "",
+      "expected_error": "Error: Postal Code is required"
+    }
+  ],
+  "boundary_customer_cases": [
+    {
+      "id": "CHK-08-min-1-char",
+      "first_name": "A",
+      "last_name": "B",
+      "postal_code": "1"
+    },
+    {
+      "id": "CHK-08-standard-pl",
+      "first_name": "Anna-Maria",
+      "last_name": "Nowak-Kowalska",
+      "postal_code": "10-123"
+    },
+    {
+      "id": "CHK-08-long-strings",
+      "first_name": "JanuszMaksymilianAleksanderKonstanty",
+      "last_name": "Brzeczyszczykiewicz-Zielinski-Nowak",
+      "postal_code": "00-950-PL-EUROPE-12345"
+    },
+    {
+      "id": "CHK-08-whitespace-values",
+      "first_name": "   ",
+      "last_name": "   ",
+      "postal_code": "   "
+    }
+  ]
+}
